@@ -1074,6 +1074,7 @@ from litellm.integrations.lens.config import LensController
 from litellm.integrations.lens.proxy import tracing_endpoints
 from litellm.integrations.lens.proxy.tracing_runtime import manage_tracing
 from litellm.litellm_core_utils.on_end_byte_stream import OnEndAsyncByteStream
+from litellm.proxy.agent_sessions.endpoints import router as agent_sessions_router
 from litellm.proxy.middleware.admission_control_middleware import (
     AdmissionControlMiddleware,
     admission_control_state,
@@ -25283,6 +25284,7 @@ include_router(app, debugging_endpoints_router, RouteCategory.DATAPLANE_LOCAL)
 include_router(app, rust_control_plane_router, RouteCategory.DATAPLANE_LOCAL)
 include_router(app, ui_crud_endpoints_router, RouteCategory.MANAGEMENT)
 include_router(app, moyai_router, RouteCategory.AUTH)
+include_router(app, agent_sessions_router, RouteCategory.AUTH)
 include_router(app, user_banner_endpoints_router, RouteCategory.MANAGEMENT)
 include_router(app, latest_release_endpoints_router, RouteCategory.MANAGEMENT)
 include_router(app, reference_rates_endpoints_router, RouteCategory.MANAGEMENT)
